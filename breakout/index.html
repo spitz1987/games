@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D ブロック崩し</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Three.js を CDN(ESM) から読み込む。ビルドステップ不要 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- HUD オーバーレイ -->
+  <div id="hud">
+    <div id="score">SCORE: 0</div>
+    <div id="lives">LIVES: 3</div>
+  </div>
+  <div id="message">クリックでスタート</div>
+  <div id="hint">マウス / ← → / A・D で移動　｜　クリック or スペースで発射</div>
+
+  <!-- ゲーム本体 -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

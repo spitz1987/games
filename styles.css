@@ -1,0 +1,145 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07080d;
+  font-family: "Hiragino Kaku Gothic ProN", "Segoe UI", system-ui, sans-serif;
+  color: #eef2ff;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  display: block;
+  touch-action: none; /* タッチでのスクロール/ズームを抑止 */
+}
+
+/* --- HUD --- */
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(14px, env(safe-area-inset-top)) 20px 14px;
+  font-size: clamp(15px, 4.5vw, 22px);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+#stage {
+  color: #cfe0ff;
+}
+
+#blue {
+  color: #6ea2ff;
+}
+
+#lives {
+  font-size: clamp(16px, 5vw, 24px);
+  letter-spacing: 2px;
+}
+
+/* --- 中央メッセージ --- */
+#message {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(86vw, 520px);
+  padding: 22px 18px;
+  border-radius: 16px;
+  background: rgba(10, 14, 26, 0.82);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  font-size: clamp(20px, 6vw, 30px);
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.5;
+  pointer-events: none;
+  transition: opacity 0.18s;
+}
+
+#message:empty {
+  opacity: 0;
+  padding: 0;
+  box-shadow: none;
+  background: none;
+}
+
+#message small {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.6em;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* --- チュートリアル --- */
+#tutorial {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 28px;
+  background: rgba(7, 8, 13, 0.86);
+  text-align: center;
+  pointer-events: none; /* タップは canvas に通す */
+}
+
+#tutorial.hidden {
+  display: none;
+}
+
+#tutorial h1 {
+  font-size: clamp(28px, 9vw, 48px);
+  margin-bottom: 8px;
+}
+
+#tutorial p {
+  font-size: clamp(16px, 4.6vw, 22px);
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+#tutorial .cta {
+  margin-top: 18px;
+  font-size: clamp(18px, 5.5vw, 26px);
+  font-weight: 800;
+  color: #ffe24d;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.blue { color: #6ea2ff; font-weight: 800; }
+.red { color: #ff6b6b; font-weight: 800; }
+
+/* --- 下部ヒント --- */
+#hint {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(11px, 3.4vw, 15px);
+  opacity: 0.55;
+  pointer-events: none;
+  white-space: nowrap;
+}
